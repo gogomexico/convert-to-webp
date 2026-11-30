@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <title>ローカル画像変換（WebP / JPEG / PNG）</title>
+</head>
+
+<body style="font-family:sans-serif; padding:40px; text-align:center;">
+  <div style="margin-bottom:20px;">
+    変換先：<select id="fmt">
+      <option value="webp">WebP (.webp)</option>
+      <option value="jpeg">JPEG (.jpeg)</option>
+      <option value="png">PNG (.png)</option>
+    </select>
+    画質：<select id="qual">
+      <option value="0.95">最高 (0.95)</option>
+      <option value="0.85" selected>高画質 (0.85)</option>
+      <option value="0.7">標準 (0.70)</option>
+      <option value="0.5">軽量 (0.50)</option>
+    </select>
+  </div>
+  <div id="drop" style="border:3px dashed #888; padding:60px; border-radius:12px; cursor:pointer;">
+    ここに画像をドラッグ＆ドロップ（複数枚OK）<br>
+    <small style="color:#666;">対応入力：JPG / PNG / WebP / GIF / BMP / SVG / AVIF など</small>
+  </div>
+  <script>
+    const drop = document.getElementById('drop');
+    drop.ondragover = e => e.preventDefault();
+    drop.ondrop = e => {
+      e.preventDefault();
+      const ext = document.getElementById('fmt').value;
+      const quality = Number(document.getElementById('qual').value);
+      [...e.dataTransfer.files].forEach(file => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width;
+          canvas.height = img.height;
+          canvas.getContext('2d').drawImage(img, 0, 0);
+          canvas.toBlob(blob => {
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = file.name.replace(/\.[^.]+$/, '') + '.' + ext;
+            a.click();
+          }, 'image/' + ext, quality);
+        };
+        img.src = URL.createObjectURL(file);
+      });
+    };
+  </script>
+</body>
+
+</html>
