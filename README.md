@@ -1,6 +1,7 @@
 # Offline WebP Converter
 
 A single-file HTML tool to convert images to WebP
+All processing runs locally in your browser; no images are uploaded anywhere.
 
 ## Features
 
@@ -16,8 +17,6 @@ A single-file HTML tool to convert images to WebP
 
 - Offline / without installation:
 ▶ Use this tool👍️
-
-All processing runs locally in your browser; no images are uploaded anywhere.
 
 ## Usage
 
