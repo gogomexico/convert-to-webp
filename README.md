@@ -12,7 +12,7 @@ A single-file HTML tool to convert images to WebP
 ▶ Use [Squoosh](https://squoosh.app/)
 
 - CLI / Automation (if installing tools is allowed):
-▶ Use [Google's official `cwebp` utility](https://developers.google.com/speed/webp/docs/precompiled)
+▶ Use [Google's official cwebp utility](https://developers.google.com/speed/webp/docs/precompiled)
 
 - Offline / without installation:
 ▶ Use this tool👍️
