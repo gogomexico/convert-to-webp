@@ -15,7 +15,8 @@ A single-file HTML tool to convert images to WebP
 ▶ Use [Google's official `cwebp` utility](https://developers.google.com/speed/webp/docs/precompiled)
 
 - Offline / without installation:
-▶ Use this tool
+▶ Use this tool👍️
+
 All processing runs locally in your browser; no images are uploaded anywhere.
 
 ## Usage
